@@ -8,9 +8,9 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>Bloxd Music Studio</title>
+<title>Bloxd Music Studio V2</title>
 
 <style>
 
@@ -18,91 +18,49 @@
 
 body{
 
-  margin:0;
+  background:#10131d;color:white;
 
-  background:#10131d;
-
-  color:#fff;
-
-  font-family:Arial,sans-serif;
+  font-family:Arial,sans-serif;margin:0;
 
 }
 
-main{
+main{max-width:900px;margin:auto;padding:16px}
 
-  max-width:900px;
-
-  margin:auto;
-
-  padding:20px;
-
-}
-
-h1{color:#69baff;font-size:28px}
-
-h2{font-size:19px}
+h1{color:#68b8ff}
 
 .panel{
 
-  background:#1c2232;
+  background:#1c2232;border:1px solid #39445c;
 
-  border:1px solid #343d54;
-
-  border-radius:15px;
-
-  padding:18px;
-
-  margin:16px 0;
+  border-radius:15px;padding:16px;margin:15px 0;
 
 }
 
-label{display:block;margin:12px 0 6px}
-
 input,select,textarea{
 
-  width:100%;
+  width:100%;padding:12px;border-radius:8px;
 
-  background:#101521;
+  background:#101521;color:white;
 
-  color:white;
-
-  border:1px solid #414c65;
-
-  padding:12px;
-
-  border-radius:8px;
-
-  font-size:16px;
+  border:1px solid #46516b;font-size:16px;
 
 }
 
 button{
 
-  background:#287cf5;
+  background:#287cf5;color:white;border:0;
 
-  color:white;
+  padding:13px 18px;border-radius:10px;
 
-  border:none;
-
-  border-radius:10px;
-
-  padding:13px 18px;
-
-  font-size:16px;
-
-  cursor:pointer;
-
-  margin:5px 0;
+  font-size:16px;margin:5px 0;cursor:pointer;
 
 }
 
-button:disabled{opacity:.45;cursor:default}
-
-button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.4}
 
 .green{background:#168c59}
 
-.red{background:#bd4141}
+label{display:block;margin:12px 0 6px}
 
 .grid{
 
@@ -114,31 +72,19 @@ button:hover{filter:brightness(1.15)}
 
 }
 
-textarea{
+textarea{height:300px;font-family:monospace;font-size:12px}
 
-  height:350px;
+video,audio{width:100%;margin-top:10px}
 
-  font-family:monospace;
+progress{width:100%}
 
-  font-size:12px;
+#status,#info{white-space:pre-wrap;overflow-wrap:anywhere}
 
-  resize:vertical;
-
-}
-
-small{color:#b1bed7}
-
-progress{width:100%;height:20px}
-
-audio{width:100%;margin-top:12px}
-
-#status{white-space:pre-wrap;line-height:1.6}
+small{color:#b5c2da}
 
 @media(max-width:500px){
 
   .grid{grid-template-columns:1fr}
-
-  main{padding:12px}
 
 }
 
@@ -150,25 +96,31 @@ audio{width:100%;margin-top:12px}
 
 <main>
 
-<h1>♫ Bloxd Music Studio</h1>
+<h1>♫ Bloxd Music Studio V2</h1>
 
-<p>音楽ファイル → Bloxd World Code</p>
+<p>動画・音楽 → Bloxd World Code</p>
 
 <div class="panel">
 
-<h2>1. 音楽を選択</h2>
+<h2>① 動画・音楽を選択</h2>
 
-<input type="file" id="file" accept="audio/*">
+<input type="file" id="file"
 
-<audio id="audio" controls></audio>
+accept="video/*,audio/*,.mp4,.mov,.mp3,.wav,.m4a">
 
-<p id="fileInfo">ファイル未選択</p>
+<p id="info">ファイル未選択</p>
+
+<video id="media" controls playsinline
+
+style="display:none"></video>
+
+<button id="reload" disabled>音声を再読み込み</button>
 
 </div>
 
 <div class="panel">
 
-<h2>2. 変換設定</h2>
+<h2>② 変換設定</h2>
 
 <div class="grid">
 
@@ -178,15 +130,13 @@ audio{width:100%;margin-top:12px}
 
 <select id="step">
 
-<option value="0.05">0.05秒（高精度）</option>
+<option value="0.05">0.05秒</option>
 
 <option value="0.1" selected>0.1秒</option>
 
 <option value="0.15">0.15秒</option>
 
 <option value="0.2">0.2秒</option>
-
-<option value="0.25">0.25秒</option>
 
 <option value="0.5">0.5秒</option>
 
@@ -218,11 +168,11 @@ audio{width:100%;margin-top:12px}
 
 <div>
 
-<label>変換する長さ（秒）</label>
+<label>変換時間（秒）</label>
 
-<input type="number" id="duration" min="0" value="30">
+<input type="number" id="duration" value="10" min="0">
 
-<small>0で曲全体</small>
+<small>0で動画全体</small>
 
 </div>
 
@@ -230,7 +180,7 @@ audio{width:100%;margin-top:12px}
 
 <label>開始位置（秒）</label>
 
-<input type="number" id="start" min="0" value="0">
+<input type="number" id="start" value="0" min="0">
 
 </div>
 
@@ -238,9 +188,9 @@ audio{width:100%;margin-top:12px}
 
 <label>再生速度</label>
 
-<input type="number" id="speed"
+<input type="number" id="speed" value="1"
 
-min="0.25" max="3" step="0.05" value="1">
+min="0.25" max="3" step="0.05">
 
 </div>
 
@@ -248,9 +198,9 @@ min="0.25" max="3" step="0.05" value="1">
 
 <label>音量</label>
 
-<input type="number" id="volume"
+<input type="number" id="volume" value="0.5"
 
-min="0.01" max="1" step="0.05" value="0.5">
+min="0.01" max="1" step="0.05">
 
 </div>
 
@@ -258,23 +208,15 @@ min="0.01" max="1" step="0.05" value="0.5">
 
 <label>音色</label>
 
-<select id="sound">
+<input id="sound" value="beep">
 
-<option value="beep">beep</option>
-
-<option value="pickUp">pickUp</option>
-
-<option value="levelup">levelup</option>
-
-<option value="glass1">glass1</option>
-
-</select>
+<small>Bloxdで使用可能な効果音名</small>
 
 </div>
 
 <div>
 
-<label>音の検出感度</label>
+<label>検出感度</label>
 
 <select id="threshold">
 
@@ -282,9 +224,7 @@ min="0.01" max="1" step="0.05" value="0.5">
 
 <option value="0.22" selected>普通</option>
 
-<option value="0.35">低</option>
-
-<option value="0.5">かなり低</option>
+<option value="0.4">低</option>
 
 </select>
 
@@ -296,41 +236,33 @@ min="0.01" max="1" step="0.05" value="0.5">
 
 <progress id="progress" value="0" max="100"></progress>
 
-<p id="status">音楽ファイルを選択してください。</p>
+<p id="status">動画または音楽を選択してください。</p>
 
 </div>
 
 <div class="panel">
 
-<h2>3. 生成されたコード</h2>
+<h2>③ 生成コード</h2>
 
 <p id="count">文字数：0</p>
 
 <textarea id="output" spellcheck="false"
 
-placeholder="ここにWorld Codeが生成されます"></textarea>
+placeholder="ここにコードが生成されます"></textarea>
 
 <button id="copy" disabled>コピー</button>
 
-<button id="save" class="green" disabled>
-
-コードを保存
-
-</button>
+<button id="save" class="green" disabled>保存</button>
 
 </div>
 
 <div class="panel">
 
-<h2>4. 変換データの試聴</h2>
-
-<small>ブラウザでは簡易シンセサイザーで試聴します。Bloxdの音色とは異なります。</small>
-
-<br>
+<h2>④ 簡易プレビュー</h2>
 
 <button id="preview" disabled>▶ 試聴</button>
 
-<button id="stop" class="red">■ 停止</button>
+<button id="stop">■ 停止</button>
 
 </div>
 
@@ -340,27 +272,37 @@ placeholder="ここにWorld Codeが生成されます"></textarea>
 
 const $=id=>document.getElementById(id);
 
+let ctx=null;
+
 let buffer=null;
 
-let ctx=null;
+let selected=null;
 
 let events=[];
 
-let previewNodes=[];
+let nodes=[];
+
+let objectURL=null;
+
+let version=0;
 
 let previewTimer=null;
 
-let generatedSpeed=1;
-
 let generatedVolume=0.5;
 
-function audioContext(){
+let generatedStep=0.1;
+
+function context(){
 
   if(!ctx){
 
-    ctx=new (window.AudioContext||
+    const AC=window.AudioContext||
 
-      window.webkitAudioContext)();
+      window.webkitAudioContext;
+
+    if(!AC)throw Error("Web Audio非対応");
+
+    ctx=new AC();
 
   }
 
@@ -372,17 +314,17 @@ function stopPreview(){
 
   clearTimeout(previewTimer);
 
-  for(const n of previewNodes){
+  for(const n of nodes){
 
     try{n.stop()}catch(e){}
 
   }
 
-  previewNodes=[];
+  nodes=[];
 
 }
 
-$("file").onchange=async()=>{
+function reset(){
 
   stopPreview();
 
@@ -392,51 +334,105 @@ $("file").onchange=async()=>{
 
   $("convert").disabled=true;
 
-  $("preview").disabled=true;
-
   $("copy").disabled=true;
 
   $("save").disabled=true;
+
+  $("preview").disabled=true;
 
   $("output").value="";
 
   $("count").textContent="文字数：0";
 
-  const f=$("file").files[0];
+  $("progress").value=0;
+
+}
+
+async function loadFile(f){
 
   if(!f)return;
 
+  const current=++version;
+
+  reset();
+
+  selected=f;
+
+  $("info").textContent=
+
+    "選択済み："+f.name+
+
+    "\n容量："+(f.size/1024/1024).toFixed(2)+" MB";
+
+  $("reload").disabled=false;
+
+  if(objectURL)URL.revokeObjectURL(objectURL);
+
+  objectURL=URL.createObjectURL(f);
+
+  $("media").src=objectURL;
+
+  $("media").style.display="block";
+
   try{
 
-    $("status").textContent="音楽を読み込み中...";
+    $("status").textContent="音声を読み込み中...";
 
-    const a=audioContext();
+    const a=context();
 
-    buffer=await a.decodeAudioData(
+    const bytes=await f.arrayBuffer();
 
-      await f.arrayBuffer()
+    if(current!==version)return;
 
-    );
+    const decoded=await new Promise((resolve,reject)=>{
 
-    $("audio").src=URL.createObjectURL(f);
+      a.decodeAudioData(bytes,resolve,reject);
 
-    $("fileInfo").textContent=
+    });
 
-      f.name+" / "+buffer.duration.toFixed(2)+"秒";
+    if(current!==version)return;
+
+    buffer=decoded;
+
+    $("info").textContent+=
+
+      "\n音声時間："+buffer.duration.toFixed(2)+"秒";
+
+    $("status").textContent="読み込み成功！変換できます。";
 
     $("convert").disabled=false;
 
-    $("status").textContent="変換できます。";
-
   }catch(e){
+
+    if(current!==version)return;
 
     $("status").textContent=
 
-      "読み込み失敗："+e.message;
+      "音声の読み込みに失敗しました。\n"+
+
+      "ファイル形式："+(f.type||"不明")+"\n"+
+
+      "エラー："+(e.message||String(e))+"\n\n"+
+
+      "MP4やMOVでも、内部の音声形式によっては"+
+
+      "Safariで解析できない場合があります。"+
+
+      "\nMP3・WAV・M4Aの音声ファイルも試してください。";
 
   }
 
-};
+}
+
+$("file").addEventListener("change",()=>{
+
+  const f=$("file").files[0];
+
+  if(f)loadFile(f);
+
+});
+
+$("reload").onclick=()=>loadFile(selected);
 
 function fft(re,im){
 
@@ -550,17 +546,13 @@ function getNotes(mono,sr,time,poly,threshold){
 
       const d=a-2*b+c;
 
-      const delta=d?Math.max(-0.5,
+      const delta=d?
 
-        Math.min(0.5,0.5*(a-c)/d)):0;
+        Math.max(-0.5,Math.min(0.5,0.5*(a-c)/d)):0;
 
       const freq=(i+delta)*sr/N;
 
-      const midi=Math.round(
-
-        69+12*Math.log2(freq/440)
-
-      );
+      const midi=Math.round(69+12*Math.log2(freq/440));
 
       peaks.push({midi,amp:mag[i]});
 
@@ -583,8 +575,6 @@ function getNotes(mono,sr,time,poly,threshold){
     if(p.amp<max*threshold)break;
 
     if(used.has(p.midi))continue;
-
-    // 倍音と思われる音を一部除外
 
     let harmonic=false;
 
@@ -632,11 +622,15 @@ $("convert").onclick=async()=>{
 
   $("convert").disabled=true;
 
-  $("preview").disabled=true;
+  $("file").disabled=true;
+
+  $("reload").disabled=true;
 
   $("copy").disabled=true;
 
   $("save").disabled=true;
+
+  $("preview").disabled=true;
 
   try{
 
@@ -644,9 +638,9 @@ $("convert").onclick=async()=>{
 
     const poly=Number($("poly").value);
 
-    const start=Math.max(0,Number($("start").value));
+    const start=Math.max(0,Number($("start").value)||0);
 
-    const requested=Number($("duration").value);
+    const requested=Math.max(0,Number($("duration").value)||0);
 
     const duration=Math.min(
 
@@ -655,6 +649,8 @@ $("convert").onclick=async()=>{
       buffer.duration-start
 
     );
+
+    if(duration<=0)throw Error("開始位置が範囲外です。");
 
     const speed=Math.max(.25,
 
@@ -666,21 +662,25 @@ $("convert").onclick=async()=>{
 
     const threshold=Number($("threshold").value);
 
-    const sound=$("sound").value;
-
-    if(duration<=0)throw Error("開始位置が曲の長さを超えています。");
+    const sound=$("sound").value.trim()||"beep";
 
     const sr=buffer.sampleRate;
 
-    const mono=new Float32Array(buffer.length);
+    const begin=Math.floor(start*sr);
+
+    const end=Math.min(buffer.length,
+
+      Math.ceil((start+duration)*sr));
+
+    const mono=new Float32Array(end-begin);
 
     for(let ch=0;ch<buffer.numberOfChannels;ch++){
 
       const data=buffer.getChannelData(ch);
 
-      for(let i=0;i<data.length;i++){
+      for(let i=0;i<mono.length;i++){
 
-        mono[i]+=data[i]/buffer.numberOfChannels;
+        mono[i]+=data[begin+i]/buffer.numberOfChannels;
 
       }
 
@@ -692,11 +692,9 @@ $("convert").onclick=async()=>{
 
     for(let i=0;i<frames;i++){
 
-      const t=start+i*step;
-
       const notes=getNotes(
 
-        mono,sr,t+step/2,poly,threshold
+        mono,sr,i*step+step/2,poly,threshold
 
       );
 
@@ -708,9 +706,7 @@ $("convert").onclick=async()=>{
 
           notes.map(n=>[
 
-            n.midi,
-
-            Math.round(n.amp*100)
+            n.midi,Math.round(n.amp*100)
 
           ])
 
@@ -718,15 +714,13 @@ $("convert").onclick=async()=>{
 
       }
 
-      if(i%20===0){
+      if(i%10===0){
 
         const pct=Math.round(i/frames*100);
 
         $("progress").value=pct;
 
-        $("status").textContent=
-
-          "解析中... "+pct+"%";
+        $("status").textContent="解析中... "+pct+"%";
 
         await new Promise(r=>setTimeout(r,0));
 
@@ -734,17 +728,15 @@ $("convert").onclick=async()=>{
 
     }
 
-    generatedSpeed=speed;
-
     generatedVolume=volume;
+
+    generatedStep=step/speed;
 
     const total=Math.round(duration*1000/speed);
 
     const code=`/*
 
- BLOXD MUSIC STUDIO
-
- World Code
+ BLOXD MUSIC STUDIO V2
 
 */
 
@@ -798,9 +790,7 @@ function musicUpdate(){
 
   ){
 
-    const frame = MUSIC_DATA[musicIndex];
-
-    musicIndex++;
+    const frame = MUSIC_DATA[musicIndex++];
 
     count++;
 
@@ -808,15 +798,13 @@ function musicUpdate(){
 
     for(const note of frame[1]){
 
-      let rate = Math.pow(2,(note[0]-69)/12);
+      const rate = Math.max(0.5,
 
-      rate = Math.max(0.5,Math.min(4,rate));
+        Math.min(4,Math.pow(2,(note[0]-69)/12)));
 
       const vol = Math.min(1,
 
-        MUSIC_VOLUME * note[1]/100
-
-      );
+        MUSIC_VOLUME*note[1]/100);
 
       api.broadcastSound(MUSIC_SOUND,vol,rate);
 
@@ -838,8 +826,6 @@ function tick(){
 
 }
 
-// 自動再生
-
 musicPlay();
 
 `;
@@ -850,15 +836,13 @@ musicPlay();
 
       "文字数："+code.length.toLocaleString()+
 
-      " / 音符フレーム："+events.length.toLocaleString();
+      "\n音符フレーム："+events.length;
 
     $("progress").value=100;
 
     $("status").textContent=
 
-      "変換完了！\n再生時間："+(total/1000).toFixed(2)+
-
-      "秒\n生成フレーム数："+events.length;
+      "変換完了！\n再生時間："+(total/1000).toFixed(2)+"秒";
 
     $("copy").disabled=false;
 
@@ -872,7 +856,11 @@ musicPlay();
 
   }finally{
 
-    $("convert").disabled=false;
+    $("convert").disabled=!buffer;
+
+    $("file").disabled=false;
+
+    $("reload").disabled=false;
 
   }
 
@@ -882,11 +870,7 @@ $("copy").onclick=async()=>{
 
   try{
 
-    await navigator.clipboard.writeText(
-
-      $("output").value
-
-    );
+    await navigator.clipboard.writeText($("output").value);
 
     $("status").textContent="コピーしました！";
 
@@ -896,11 +880,11 @@ $("copy").onclick=async()=>{
 
     $("output").select();
 
-    document.execCommand("copy");
+    const ok=document.execCommand("copy");
 
-    $("status").textContent=
+    $("status").textContent=ok?
 
-      "コードを選択しました。コピーを確認してください。";
+      "コピーしました！":"選択したコードを手動でコピーしてください。";
 
   }
 
@@ -910,9 +894,7 @@ $("save").onclick=()=>{
 
   const blob=new Blob(
 
-    [$("output").value],
-
-    {type:"text/javascript"}
+    [$("output").value],{type:"text/javascript"}
 
   );
 
@@ -924,9 +906,13 @@ $("save").onclick=()=>{
 
   a.download="bloxd_music.js";
 
+  document.body.appendChild(a);
+
   a.click();
 
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
 
 };
 
@@ -934,15 +920,11 @@ $("preview").onclick=async()=>{
 
   stopPreview();
 
-  const a=audioContext();
+  const a=context();
 
   await a.resume();
 
-  if(!events.length)return;
-
   const base=a.currentTime+.1;
-
-  const end=events[events.length-1][0];
 
   for(const frame of events){
 
@@ -954,9 +936,7 @@ $("preview").onclick=async()=>{
 
       const t=base+frame[0]/1000;
 
-      const dur=Math.max(.03,
-
-        Number($("step").value)/generatedSpeed);
+      const dur=Math.max(.03,generatedStep);
 
       osc.type="sine";
 
@@ -968,9 +948,9 @@ $("preview").onclick=async()=>{
 
       gain.gain.linearRampToValueAtTime(
 
-        generatedVolume*note[1]/100/
+        generatedVolume*note[1]/100/frame[1].length,
 
-        Math.max(1,frame[1].length),t+.01
+        t+.01
 
       );
 
@@ -988,17 +968,15 @@ $("preview").onclick=async()=>{
 
       osc.stop(t+dur+.04);
 
-      previewNodes.push(osc);
+      nodes.push(osc);
 
     }
 
   }
 
-  previewTimer=setTimeout(
+  const last=events.length?events[events.length-1][0]:0;
 
-    stopPreview,end+1500
-
-  );
+  previewTimer=setTimeout(stopPreview,last+1500);
 
 };
 

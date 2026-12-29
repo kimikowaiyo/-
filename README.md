@@ -1,170 +1,146 @@
-<!doctype html>
+
+
+<!DOCTYPE html>
 
 <html lang="ja">
 
 <head>
 
-<meta charset="utf-8">
+<meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Music Player</title>
+<title>Bloxd Music Studio</title>
 
 <style>
 
 *{box-sizing:border-box}
 
-:root{color-scheme:dark}
-
 body{
 
- margin:0;
+  margin:0;
 
- padding:16px;
+  background:#10131d;
 
- background:#10141c;
+  color:#fff;
 
- color:#f1f5f9;
-
- font:16px system-ui,sans-serif
+  font-family:Arial,sans-serif;
 
 }
 
-main{max-width:720px;margin:auto}
+main{
 
-h1{font-size:24px}
+  max-width:900px;
 
-section{
+  margin:auto;
 
- background:#1b2330;
-
- border:1px solid #344155;
-
- border-radius:16px;
-
- padding:18px;
-
- margin:14px 0
+  padding:20px;
 
 }
 
-button,input{font:inherit}
+h1{color:#69baff;font-size:28px}
 
-button,.file-label{
+h2{font-size:19px}
 
- border:0;
+.panel{
 
- border-radius:10px;
+  background:#1c2232;
 
- padding:12px;
+  border:1px solid #343d54;
 
- background:#293548;
+  border-radius:15px;
 
- color:white;
+  padding:18px;
 
- cursor:pointer
+  margin:16px 0;
+
+}
+
+label{display:block;margin:12px 0 6px}
+
+input,select,textarea{
+
+  width:100%;
+
+  background:#101521;
+
+  color:white;
+
+  border:1px solid #414c65;
+
+  padding:12px;
+
+  border-radius:8px;
+
+  font-size:16px;
+
+}
+
+button{
+
+  background:#287cf5;
+
+  color:white;
+
+  border:none;
+
+  border-radius:10px;
+
+  padding:13px 18px;
+
+  font-size:16px;
+
+  cursor:pointer;
+
+  margin:5px 0;
 
 }
 
 button:disabled{opacity:.45;cursor:default}
 
-.file-label{
+button:hover{filter:brightness(1.15)}
 
- display:block;
+.green{background:#168c59}
 
- text-align:center;
+.red{background:#bd4141}
 
- background:#2563eb;
+.grid{
 
- font-weight:bold
+  display:grid;
 
-}
+  grid-template-columns:repeat(2,minmax(0,1fr));
 
-input[type=file]{width:100%;margin-top:10px}
-
-input[type=range]{width:100%;accent-color:#60a5fa}
-
-#cover{
-
- display:grid;
-
- place-items:center;
-
- width:100%;
-
- aspect-ratio:16/9;
-
- border-radius:12px;
-
- background:linear-gradient(135deg,#1e40af,#7c3aed);
-
- font-size:64px
+  gap:12px;
 
 }
 
-#title{font-size:21px;overflow-wrap:anywhere;margin:14px 0 4px}
+textarea{
 
-.muted{color:#aab7c8;font-size:14px}
+  height:350px;
 
-.row{
+  font-family:monospace;
 
- display:flex;
+  font-size:12px;
 
- align-items:center;
-
- gap:10px
+  resize:vertical;
 
 }
 
-.controls{
+small{color:#b1bed7}
 
- display:flex;
+progress{width:100%;height:20px}
 
- justify-content:center;
+audio{width:100%;margin-top:12px}
 
- gap:10px;
+#status{white-space:pre-wrap;line-height:1.6}
 
- margin:16px 0
+@media(max-width:500px){
 
-}
+  .grid{grid-template-columns:1fr}
 
-.controls button{flex:1}
-
-#play{background:#2563eb}
-
-#repeat.active{background:#2563eb}
-
-#list{list-style:none;padding:0;margin:0}
-
-#list li{
-
- display:flex;
-
- align-items:center;
-
- gap:8px;
-
- border-bottom:1px solid #344155;
-
- padding:6px 0
+  main{padding:12px}
 
 }
-
-.track{
-
- flex:1;
-
- min-width:0;
-
- text-align:left;
-
- overflow-wrap:anywhere
-
-}
-
-.track.active{background:#1e40af}
-
-#status{min-height:1.5em}
 
 </style>
 
@@ -174,81 +150,189 @@ input[type=range]{width:100%;accent-color:#60a5fa}
 
 <main>
 
-<h1>Music Player</h1>
+<h1>♫ Bloxd Music Studio</h1>
 
-<section>
+<p>音楽ファイル → Bloxd World Code</p>
 
-<label class="file-label" for="files">＋ 音楽ファイルを追加</label>
+<div class="panel">
 
-<input id="files" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple>
+<h2>1. 音楽を選択</h2>
 
-<p class="muted">MP3・M4A・WAVなどに対応。再生できる形式はブラウザによって異なります。</p>
+<input type="file" id="file" accept="audio/*">
 
-</section>
+<audio id="audio" controls></audio>
 
-<section>
-
-<div id="cover">♫</div>
-
-<h2 id="title">曲を選んでください</h2>
-
-<div id="artist" class="muted">再生停止中</div>
-
-<input id="seek" type="range" min="0" max="100" value="0"
-
- aria-label="再生位置" disabled>
-
-<div class="row muted">
-
-<span id="current">0:00</span>
-
-<span style="flex:1"></span>
-
-<span id="duration">0:00</span>
+<p id="fileInfo">ファイル未選択</p>
 
 </div>
 
-<div class="controls">
+<div class="panel">
 
-<button id="prev" disabled>⏮ 前へ</button>
+<h2>2. 変換設定</h2>
 
-<button id="play" disabled>▶ 再生</button>
+<div class="grid">
 
-<button id="next" disabled>次へ ⏭</button>
+<div>
 
-</div>
+<label>解析間隔</label>
 
-<div class="row">
+<select id="step">
 
-<button id="repeat" aria-pressed="false">リピート：OFF</button>
+<option value="0.05">0.05秒（高精度）</option>
 
-</div>
+<option value="0.1" selected>0.1秒</option>
 
-<label for="volume">音量 <span id="volText">80%</span></label>
+<option value="0.15">0.15秒</option>
 
-<input id="volume" type="range" min="0" max="100" value="80">
+<option value="0.2">0.2秒</option>
 
-<p id="status" class="muted" aria-live="polite"></p>
+<option value="0.25">0.25秒</option>
 
-<audio id="audio" preload="metadata"></audio>
+<option value="0.5">0.5秒</option>
 
-</section>
-
-<section>
-
-<div class="row">
-
-<h2 style="flex:1">プレイリスト</h2>
-
-<button id="clear">全曲削除</button>
+</select>
 
 </div>
 
-<p id="empty" class="muted">まだ曲がありません。</p>
+<div>
 
-<ul id="list"></ul>
+<label>同時に鳴らす音</label>
 
-</section>
+<select id="poly">
+
+<option value="1">1音</option>
+
+<option value="2">2音</option>
+
+<option value="3" selected>3音</option>
+
+<option value="4">4音</option>
+
+<option value="5">5音</option>
+
+<option value="6">6音</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>変換する長さ（秒）</label>
+
+<input type="number" id="duration" min="0" value="30">
+
+<small>0で曲全体</small>
+
+</div>
+
+<div>
+
+<label>開始位置（秒）</label>
+
+<input type="number" id="start" min="0" value="0">
+
+</div>
+
+<div>
+
+<label>再生速度</label>
+
+<input type="number" id="speed"
+
+min="0.25" max="3" step="0.05" value="1">
+
+</div>
+
+<div>
+
+<label>音量</label>
+
+<input type="number" id="volume"
+
+min="0.01" max="1" step="0.05" value="0.5">
+
+</div>
+
+<div>
+
+<label>音色</label>
+
+<select id="sound">
+
+<option value="beep">beep</option>
+
+<option value="pickUp">pickUp</option>
+
+<option value="levelup">levelup</option>
+
+<option value="glass1">glass1</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>音の検出感度</label>
+
+<select id="threshold">
+
+<option value="0.12">高</option>
+
+<option value="0.22" selected>普通</option>
+
+<option value="0.35">低</option>
+
+<option value="0.5">かなり低</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button id="convert" disabled>音楽を変換する</button>
+
+<progress id="progress" value="0" max="100"></progress>
+
+<p id="status">音楽ファイルを選択してください。</p>
+
+</div>
+
+<div class="panel">
+
+<h2>3. 生成されたコード</h2>
+
+<p id="count">文字数：0</p>
+
+<textarea id="output" spellcheck="false"
+
+placeholder="ここにWorld Codeが生成されます"></textarea>
+
+<button id="copy" disabled>コピー</button>
+
+<button id="save" class="green" disabled>
+
+コードを保存
+
+</button>
+
+</div>
+
+<div class="panel">
+
+<h2>4. 変換データの試聴</h2>
+
+<small>ブラウザでは簡易シンセサイザーで試聴します。Bloxdの音色とは異なります。</small>
+
+<br>
+
+<button id="preview" disabled>▶ 試聴</button>
+
+<button id="stop" class="red">■ 停止</button>
+
+</div>
 
 </main>
 
@@ -256,347 +340,669 @@ input[type=range]{width:100%;accent-color:#60a5fa}
 
 const $=id=>document.getElementById(id);
 
-const audio=$("audio");
+let buffer=null;
 
-let tracks=[];
+let ctx=null;
 
-let index=-1;
+let events=[];
 
-let repeat=false;
+let previewNodes=[];
 
-audio.volume=0.8;
+let previewTimer=null;
 
-function formatTime(s){
+let generatedSpeed=1;
 
- if(!Number.isFinite(s)||s<0)return "0:00";
+let generatedVolume=0.5;
 
- s=Math.floor(s);
+function audioContext(){
 
- return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  if(!ctx){
 
-}
+    ctx=new (window.AudioContext||
 
-function renderList(){
+      window.webkitAudioContext)();
 
- $("list").replaceChildren();
+  }
 
- $("empty").hidden=tracks.length>0;
-
- tracks.forEach((track,i)=>{
-
-  const li=document.createElement("li");
-
-  const btn=document.createElement("button");
-
-  btn.className="track"+(i===index?" active":"");
-
-  btn.textContent=(i+1)+". "+track.name;
-
-  btn.onclick=()=>selectTrack(i,true);
-
-  const remove=document.createElement("button");
-
-  remove.textContent="×";
-
-  remove.setAttribute("aria-label",track.name+"を削除");
-
-  remove.onclick=()=>removeTrack(i);
-
-  li.append(btn,remove);
-
-  $("list").append(li);
-
- });
-
- const available=tracks.length>0;
-
- $("play").disabled=!available;
-
- $("prev").disabled=!available;
-
- $("next").disabled=!available;
-
- $("clear").disabled=!available;
+  return ctx;
 
 }
 
-function updatePlayButton(){
+function stopPreview(){
 
- $("play").textContent=audio.paused?"▶ 再生":"⏸ 一時停止";
+  clearTimeout(previewTimer);
 
- $("artist").textContent=audio.paused?"一時停止中":"再生中";
+  for(const n of previewNodes){
 
-}
+    try{n.stop()}catch(e){}
 
-async function playAudio(){
+  }
 
- try{
-
-  await audio.play();
-
-  $("status").textContent="";
-
- }catch(e){
-
-  $("status").textContent="再生できませんでした。再生ボタンを押すか、別の形式を試してください。";
-
- }
+  previewNodes=[];
 
 }
 
-function selectTrack(i,autoplay){
+$("file").onchange=async()=>{
 
- if(i<0||i>=tracks.length)return;
+  stopPreview();
 
- index=i;
+  buffer=null;
 
- audio.src=tracks[i].url;
+  events=[];
 
- $("title").textContent=tracks[i].name;
+  $("convert").disabled=true;
 
- $("current").textContent="0:00";
+  $("preview").disabled=true;
 
- $("duration").textContent="0:00";
+  $("copy").disabled=true;
 
- $("seek").value=0;
+  $("save").disabled=true;
 
- $("seek").disabled=true;
+  $("output").value="";
 
- $("status").textContent="";
+  $("count").textContent="文字数：0";
 
- renderList();
+  const f=$("file").files[0];
 
- updatePlayButton();
+  if(!f)return;
 
- if(autoplay)playAudio();
+  try{
+
+    $("status").textContent="音楽を読み込み中...";
+
+    const a=audioContext();
+
+    buffer=await a.decodeAudioData(
+
+      await f.arrayBuffer()
+
+    );
+
+    $("audio").src=URL.createObjectURL(f);
+
+    $("fileInfo").textContent=
+
+      f.name+" / "+buffer.duration.toFixed(2)+"秒";
+
+    $("convert").disabled=false;
+
+    $("status").textContent="変換できます。";
+
+  }catch(e){
+
+    $("status").textContent=
+
+      "読み込み失敗："+e.message;
+
+  }
+
+};
+
+function fft(re,im){
+
+  const n=re.length;
+
+  for(let i=1,j=0;i<n;i++){
+
+    let bit=n>>1;
+
+    for(;j&bit;bit>>=1)j^=bit;
+
+    j^=bit;
+
+    if(i<j){
+
+      [re[i],re[j]]=[re[j],re[i]];
+
+      [im[i],im[j]]=[im[j],im[i]];
+
+    }
+
+  }
+
+  for(let len=2;len<=n;len*=2){
+
+    const angle=-2*Math.PI/len;
+
+    const wr0=Math.cos(angle);
+
+    const wi0=Math.sin(angle);
+
+    for(let i=0;i<n;i+=len){
+
+      let wr=1,wi=0;
+
+      for(let j=0;j<len/2;j++){
+
+        const u=i+j,v=u+len/2;
+
+        const tr=re[v]*wr-im[v]*wi;
+
+        const ti=re[v]*wi+im[v]*wr;
+
+        re[v]=re[u]-tr;
+
+        im[v]=im[u]-ti;
+
+        re[u]+=tr;
+
+        im[u]+=ti;
+
+        const t=wr*wr0-wi*wi0;
+
+        wi=wr*wi0+wi*wr0;
+
+        wr=t;
+
+      }
+
+    }
+
+  }
 
 }
 
-function removeTrack(i){
+function getNotes(mono,sr,time,poly,threshold){
 
- const wasPlaying=!audio.paused;
+  const N=8192;
 
- const current=index===i;
+  const re=new Float64Array(N);
 
- const removed=tracks[i];
+  const im=new Float64Array(N);
 
- if(current){
+  const center=Math.floor(time*sr);
 
-  audio.pause();
+  for(let i=0;i<N;i++){
 
-  audio.removeAttribute("src");
+    const p=center+i-N/2;
 
-  audio.load();
+    const w=0.5-0.5*Math.cos(2*Math.PI*i/N);
 
- }
+    re[i]=(mono[p]||0)*w;
 
- tracks.splice(i,1);
+  }
 
- URL.revokeObjectURL(removed.url);
+  fft(re,im);
 
- if(!tracks.length){
+  const mag=new Float64Array(N/2);
 
-  index=-1;
+  for(let i=1;i<N/2;i++){
 
-  $("title").textContent="曲を選んでください";
+    mag[i]=Math.hypot(re[i],im[i]);
 
-  $("artist").textContent="再生停止中";
+  }
 
-  $("seek").value=0;
+  const peaks=[];
 
-  $("seek").disabled=true;
+  const lo=Math.max(2,Math.floor(65*N/sr));
 
-  $("current").textContent="0:00";
+  const hi=Math.min(N/2-2,Math.ceil(2000*N/sr));
 
-  $("duration").textContent="0:00";
+  for(let i=lo;i<=hi;i++){
 
- }else if(current){
+    if(mag[i]>mag[i-1]&&mag[i]>=mag[i+1]){
 
-  selectTrack(Math.min(i,tracks.length-1),wasPlaying);
+      const a=Math.log(mag[i-1]+1e-12);
 
- }else if(i<index){
+      const b=Math.log(mag[i]+1e-12);
 
-  index--;
+      const c=Math.log(mag[i+1]+1e-12);
 
- }
+      const d=a-2*b+c;
 
- renderList();
+      const delta=d?Math.max(-0.5,
+
+        Math.min(0.5,0.5*(a-c)/d)):0;
+
+      const freq=(i+delta)*sr/N;
+
+      const midi=Math.round(
+
+        69+12*Math.log2(freq/440)
+
+      );
+
+      peaks.push({midi,amp:mag[i]});
+
+    }
+
+  }
+
+  peaks.sort((a,b)=>b.amp-a.amp);
+
+  if(!peaks.length||peaks[0].amp<0.01)return [];
+
+  const max=peaks[0].amp;
+
+  const result=[];
+
+  const used=new Set();
+
+  for(const p of peaks){
+
+    if(p.amp<max*threshold)break;
+
+    if(used.has(p.midi))continue;
+
+    // 倍音と思われる音を一部除外
+
+    let harmonic=false;
+
+    for(const q of result){
+
+      const diff=p.midi-q.midi;
+
+      if([12,19,24,28,31].includes(diff)
+
+        &&p.amp<q.amp*0.65){
+
+        harmonic=true;
+
+        break;
+
+      }
+
+    }
+
+    if(harmonic)continue;
+
+    used.add(p.midi);
+
+    result.push({
+
+      midi:p.midi,
+
+      amp:p.amp/max
+
+    });
+
+    if(result.length>=poly)break;
+
+  }
+
+  return result;
 
 }
 
-$("files").onchange=()=>{
+$("convert").onclick=async()=>{
 
- const files=Array.from($("files").files);
+  if(!buffer)return;
 
- const wasEmpty=tracks.length===0;
+  stopPreview();
 
- for(const file of files){
+  $("convert").disabled=true;
 
-  tracks.push({
+  $("preview").disabled=true;
 
-   name:file.name.replace(/\.[^.]+$/,""),
+  $("copy").disabled=true;
 
-   url:URL.createObjectURL(file)
+  $("save").disabled=true;
 
-  });
+  try{
 
- }
+    const step=Number($("step").value);
 
- $("files").value="";
+    const poly=Number($("poly").value);
 
- if(wasEmpty&&tracks.length)selectTrack(0,false);
+    const start=Math.max(0,Number($("start").value));
 
- renderList();
+    const requested=Number($("duration").value);
+
+    const duration=Math.min(
+
+      requested>0?requested:buffer.duration,
+
+      buffer.duration-start
+
+    );
+
+    const speed=Math.max(.25,
+
+      Math.min(3,Number($("speed").value)||1));
+
+    const volume=Math.max(.01,
+
+      Math.min(1,Number($("volume").value)||.5));
+
+    const threshold=Number($("threshold").value);
+
+    const sound=$("sound").value;
+
+    if(duration<=0)throw Error("開始位置が曲の長さを超えています。");
+
+    const sr=buffer.sampleRate;
+
+    const mono=new Float32Array(buffer.length);
+
+    for(let ch=0;ch<buffer.numberOfChannels;ch++){
+
+      const data=buffer.getChannelData(ch);
+
+      for(let i=0;i<data.length;i++){
+
+        mono[i]+=data[i]/buffer.numberOfChannels;
+
+      }
+
+    }
+
+    events=[];
+
+    const frames=Math.ceil(duration/step);
+
+    for(let i=0;i<frames;i++){
+
+      const t=start+i*step;
+
+      const notes=getNotes(
+
+        mono,sr,t+step/2,poly,threshold
+
+      );
+
+      if(notes.length){
+
+        events.push([
+
+          Math.round(i*step*1000/speed),
+
+          notes.map(n=>[
+
+            n.midi,
+
+            Math.round(n.amp*100)
+
+          ])
+
+        ]);
+
+      }
+
+      if(i%20===0){
+
+        const pct=Math.round(i/frames*100);
+
+        $("progress").value=pct;
+
+        $("status").textContent=
+
+          "解析中... "+pct+"%";
+
+        await new Promise(r=>setTimeout(r,0));
+
+      }
+
+    }
+
+    generatedSpeed=speed;
+
+    generatedVolume=volume;
+
+    const total=Math.round(duration*1000/speed);
+
+    const code=`/*
+
+ BLOXD MUSIC STUDIO
+
+ World Code
+
+*/
+
+const MUSIC_DATA = ${JSON.stringify(events)};
+
+const MUSIC_SOUND = ${JSON.stringify(sound)};
+
+const MUSIC_VOLUME = ${volume};
+
+const MUSIC_LENGTH = ${total};
+
+let musicPlaying = false;
+
+let musicStart = 0;
+
+let musicIndex = 0;
+
+function musicPlay(){
+
+  musicIndex = 0;
+
+  musicStart = Date.now();
+
+  musicPlaying = true;
+
+}
+
+function musicStop(){
+
+  musicPlaying = false;
+
+  musicIndex = 0;
+
+}
+
+function musicUpdate(){
+
+  if(!musicPlaying) return;
+
+  const elapsed = Date.now() - musicStart;
+
+  let count = 0;
+
+  while(
+
+    musicIndex < MUSIC_DATA.length &&
+
+    MUSIC_DATA[musicIndex][0] <= elapsed &&
+
+    count < 8
+
+  ){
+
+    const frame = MUSIC_DATA[musicIndex];
+
+    musicIndex++;
+
+    count++;
+
+    if(elapsed - frame[0] > 300) continue;
+
+    for(const note of frame[1]){
+
+      let rate = Math.pow(2,(note[0]-69)/12);
+
+      rate = Math.max(0.5,Math.min(4,rate));
+
+      const vol = Math.min(1,
+
+        MUSIC_VOLUME * note[1]/100
+
+      );
+
+      api.broadcastSound(MUSIC_SOUND,vol,rate);
+
+    }
+
+  }
+
+  if(elapsed >= MUSIC_LENGTH){
+
+    musicPlaying = false;
+
+  }
+
+}
+
+function tick(){
+
+  musicUpdate();
+
+}
+
+// 自動再生
+
+musicPlay();
+
+`;
+
+    $("output").value=code;
+
+    $("count").textContent=
+
+      "文字数："+code.length.toLocaleString()+
+
+      " / 音符フレーム："+events.length.toLocaleString();
+
+    $("progress").value=100;
+
+    $("status").textContent=
+
+      "変換完了！\n再生時間："+(total/1000).toFixed(2)+
+
+      "秒\n生成フレーム数："+events.length;
+
+    $("copy").disabled=false;
+
+    $("save").disabled=false;
+
+    $("preview").disabled=false;
+
+  }catch(e){
+
+    $("status").textContent="エラー："+e.message;
+
+  }finally{
+
+    $("convert").disabled=false;
+
+  }
 
 };
 
-$("play").onclick=()=>{
+$("copy").onclick=async()=>{
 
- if(index<0)return;
+  try{
 
- if(audio.paused)playAudio();
+    await navigator.clipboard.writeText(
 
- else audio.pause();
+      $("output").value
 
-};
+    );
 
-$("next").onclick=()=>{
+    $("status").textContent="コピーしました！";
 
- if(tracks.length)selectTrack((index+1)%tracks.length,true);
+  }catch(e){
 
-};
+    $("output").focus();
 
-$("prev").onclick=()=>{
+    $("output").select();
 
- if(!tracks.length)return;
+    document.execCommand("copy");
 
- if(audio.currentTime>3){
+    $("status").textContent=
 
-  audio.currentTime=0;
+      "コードを選択しました。コピーを確認してください。";
 
- }else{
-
-  selectTrack((index-1+tracks.length)%tracks.length,true);
-
- }
+  }
 
 };
 
-$("repeat").onclick=()=>{
+$("save").onclick=()=>{
 
- repeat=!repeat;
+  const blob=new Blob(
 
- audio.loop=repeat;
+    [$("output").value],
 
- $("repeat").textContent="リピート："+(repeat?"ON":"OFF");
+    {type:"text/javascript"}
 
- $("repeat").classList.toggle("active",repeat);
+  );
 
- $("repeat").setAttribute("aria-pressed",String(repeat));
+  const url=URL.createObjectURL(blob);
 
-};
+  const a=document.createElement("a");
 
-$("volume").oninput=()=>{
+  a.href=url;
 
- audio.volume=Number($("volume").value)/100;
+  a.download="bloxd_music.js";
 
- $("volText").textContent=$("volume").value+"%";
+  a.click();
 
-};
-
-$("seek").oninput=()=>{
-
- if(Number.isFinite(audio.duration)){
-
-  audio.currentTime=Number($("seek").value);
-
- }
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 
 };
 
-audio.onloadedmetadata=()=>{
+$("preview").onclick=async()=>{
 
- if(Number.isFinite(audio.duration)){
+  stopPreview();
 
-  $("seek").max=audio.duration;
+  const a=audioContext();
 
-  $("seek").disabled=false;
+  await a.resume();
 
-  $("duration").textContent=formatTime(audio.duration);
+  if(!events.length)return;
 
- }
+  const base=a.currentTime+.1;
 
-};
+  const end=events[events.length-1][0];
 
-audio.ontimeupdate=()=>{
+  for(const frame of events){
 
- $("seek").value=audio.currentTime;
+    for(const note of frame[1]){
 
- $("current").textContent=formatTime(audio.currentTime);
+      const osc=a.createOscillator();
 
-};
+      const gain=a.createGain();
 
-audio.onplay=updatePlayButton;
+      const t=base+frame[0]/1000;
 
-audio.onpause=updatePlayButton;
+      const dur=Math.max(.03,
 
-audio.onended=()=>{
+        Number($("step").value)/generatedSpeed);
 
- if(repeat)return;
+      osc.type="sine";
 
- if(index+1<tracks.length){
+      osc.frequency.value=
 
-  selectTrack(index+1,true);
+        440*Math.pow(2,(note[0]-69)/12);
 
- }else{
+      gain.gain.setValueAtTime(0,t);
 
-  $("artist").textContent="再生終了";
+      gain.gain.linearRampToValueAtTime(
 
-  $("play").textContent="▶ 再生";
+        generatedVolume*note[1]/100/
 
- }
+        Math.max(1,frame[1].length),t+.01
 
-};
+      );
 
-audio.onerror=()=>{
+      gain.gain.exponentialRampToValueAtTime(
 
- $("status").textContent="この音声ファイルを読み込めませんでした。";
+        .0001,t+dur+.03
 
-};
+      );
 
-$("clear").onclick=()=>{
+      osc.connect(gain);
 
- audio.pause();
+      gain.connect(a.destination);
 
- audio.removeAttribute("src");
+      osc.start(t);
 
- audio.load();
+      osc.stop(t+dur+.04);
 
- tracks.forEach(t=>URL.revokeObjectURL(t.url));
+      previewNodes.push(osc);
 
- tracks=[];
+    }
 
- index=-1;
+  }
 
- $("title").textContent="曲を選んでください";
+  previewTimer=setTimeout(
 
- $("artist").textContent="再生停止中";
+    stopPreview,end+1500
 
- $("current").textContent="0:00";
-
- $("duration").textContent="0:00";
-
- $("seek").value=0;
-
- $("seek").disabled=true;
-
- $("status").textContent="";
-
- renderList();
+  );
 
 };
 
-renderList();
+$("stop").onclick=stopPreview;
 
 </script>
 

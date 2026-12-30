@@ -10,7 +10,7 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>Bloxd Music Studio V2</title>
+<title>Bloxd Music Studio V3</title>
 
 <style>
 
@@ -18,41 +18,41 @@
 
 body{
 
-  background:#10131d;color:white;
+ margin:0;background:#10131d;color:white;
 
-  font-family:Arial,sans-serif;margin:0;
+ font-family:Arial,sans-serif
 
 }
 
 main{max-width:900px;margin:auto;padding:16px}
 
-h1{color:#68b8ff}
+h1{color:#69baff}
 
 .panel{
 
-  background:#1c2232;border:1px solid #39445c;
+ background:#1c2232;border:1px solid #39445c;
 
-  border-radius:15px;padding:16px;margin:15px 0;
+ border-radius:15px;padding:16px;margin:15px 0
 
 }
 
 input,select,textarea{
 
-  width:100%;padding:12px;border-radius:8px;
+ width:100%;padding:12px;border-radius:8px;
 
-  background:#101521;color:white;
+ background:#101521;color:white;
 
-  border:1px solid #46516b;font-size:16px;
+ border:1px solid #46516b;font-size:16px
 
 }
 
 button{
 
-  background:#287cf5;color:white;border:0;
+ background:#287cf5;color:white;border:0;
 
-  padding:13px 18px;border-radius:10px;
+ padding:14px 18px;border-radius:10px;
 
-  font-size:16px;margin:5px 0;cursor:pointer;
+ font-size:16px;margin:5px 0;cursor:pointer
 
 }
 
@@ -60,23 +60,25 @@ button:disabled{opacity:.4}
 
 .green{background:#168c59}
 
+.red{background:#bd4141}
+
 label{display:block;margin:12px 0 6px}
 
 .grid{
 
-  display:grid;
+ display:grid;
 
-  grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-columns:repeat(2,minmax(0,1fr));
 
-  gap:12px;
+ gap:12px
 
 }
 
 textarea{height:300px;font-family:monospace;font-size:12px}
 
-video,audio{width:100%;margin-top:10px}
+video{width:100%;max-height:300px;margin-top:10px}
 
-progress{width:100%}
+progress{width:100%;height:22px}
 
 #status,#info{white-space:pre-wrap;overflow-wrap:anywhere}
 
@@ -84,7 +86,7 @@ small{color:#b5c2da}
 
 @media(max-width:500px){
 
-  .grid{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
 
 }
 
@@ -96,13 +98,13 @@ small{color:#b5c2da}
 
 <main>
 
-<h1>♫ Bloxd Music Studio V2</h1>
+<h1>♫ Bloxd Music Studio V3</h1>
 
-<p>動画・音楽 → Bloxd World Code</p>
+<p>動画の音声をリアルタイムで解析</p>
 
 <div class="panel">
 
-<h2>① 動画・音楽を選択</h2>
+<h2>① 動画を選択</h2>
 
 <input type="file" id="file"
 
@@ -110,17 +112,17 @@ accept="video/*,audio/*,.mp4,.mov,.mp3,.wav,.m4a">
 
 <p id="info">ファイル未選択</p>
 
-<video id="media" controls playsinline
+<video id="media" playsinline
 
-style="display:none"></video>
+webkit-playsinline preload="metadata"
 
-<button id="reload" disabled>音声を再読み込み</button>
+controls style="display:none"></video>
 
 </div>
 
 <div class="panel">
 
-<h2>② 変換設定</h2>
+<h2>② 解析設定</h2>
 
 <div class="grid">
 
@@ -130,15 +132,15 @@ style="display:none"></video>
 
 <select id="step">
 
-<option value="0.05">0.05秒</option>
+<option value="50">0.05秒</option>
 
-<option value="0.1" selected>0.1秒</option>
+<option value="100" selected>0.1秒</option>
 
-<option value="0.15">0.15秒</option>
+<option value="150">0.15秒</option>
 
-<option value="0.2">0.2秒</option>
+<option value="200">0.2秒</option>
 
-<option value="0.5">0.5秒</option>
+<option value="500">0.5秒</option>
 
 </select>
 
@@ -146,7 +148,7 @@ style="display:none"></video>
 
 <div>
 
-<label>同時に鳴らす音</label>
+<label>同時音数</label>
 
 <select id="poly">
 
@@ -168,9 +170,11 @@ style="display:none"></video>
 
 <div>
 
-<label>変換時間（秒）</label>
+<label>解析時間（秒）</label>
 
-<input type="number" id="duration" value="10" min="0">
+<input id="duration" type="number"
+
+min="0" value="0">
 
 <small>0で動画全体</small>
 
@@ -180,7 +184,9 @@ style="display:none"></video>
 
 <label>開始位置（秒）</label>
 
-<input type="number" id="start" value="0" min="0">
+<input id="start" type="number"
+
+min="0" value="0">
 
 </div>
 
@@ -188,9 +194,9 @@ style="display:none"></video>
 
 <label>再生速度</label>
 
-<input type="number" id="speed" value="1"
+<input id="speed" type="number"
 
-min="0.25" max="3" step="0.05">
+min="0.25" max="3" step="0.05" value="1">
 
 </div>
 
@@ -198,19 +204,17 @@ min="0.25" max="3" step="0.05">
 
 <label>音量</label>
 
-<input type="number" id="volume" value="0.5"
+<input id="volume" type="number"
 
-min="0.01" max="1" step="0.05">
+min="0.01" max="1" step="0.05" value="0.5">
 
 </div>
 
 <div>
 
-<label>音色</label>
+<label>効果音名</label>
 
 <input id="sound" value="beep">
-
-<small>Bloxdで使用可能な効果音名</small>
 
 </div>
 
@@ -232,37 +236,45 @@ min="0.01" max="1" step="0.05">
 
 </div>
 
-<button id="convert" disabled>音楽を変換する</button>
+</div>
+
+<div class="panel">
+
+<h2>③ 音声を解析</h2>
+
+<button id="analyze" disabled>
+
+▶ 再生して解析開始
+
+</button>
+
+<button id="cancel" class="red" disabled>
+
+■ 解析を中止
+
+</button>
 
 <progress id="progress" value="0" max="100"></progress>
 
-<p id="status">動画または音楽を選択してください。</p>
+<p id="percent">0%</p>
+
+<p id="status">動画を選択してください。</p>
 
 </div>
 
 <div class="panel">
 
-<h2>③ 生成コード</h2>
+<h2>④ Bloxd用コード</h2>
 
 <p id="count">文字数：0</p>
 
 <textarea id="output" spellcheck="false"
 
-placeholder="ここにコードが生成されます"></textarea>
+placeholder="解析完了後にコードが生成されます"></textarea>
 
 <button id="copy" disabled>コピー</button>
 
 <button id="save" class="green" disabled>保存</button>
-
-</div>
-
-<div class="panel">
-
-<h2>④ 簡易プレビュー</h2>
-
-<button id="preview" disabled>▶ 試聴</button>
-
-<button id="stop">■ 停止</button>
 
 </div>
 
@@ -272,481 +284,485 @@ placeholder="ここにコードが生成されます"></textarea>
 
 const $=id=>document.getElementById(id);
 
+const media=$("media");
+
 let ctx=null;
 
-let buffer=null;
+let source=null;
 
-let selected=null;
+let analyser=null;
+
+let silent=null;
+
+let url=null;
+
+let running=false;
+
+let timer=null;
+
+let watchdog=null;
 
 let events=[];
 
-let nodes=[];
+let config=null;
 
-let objectURL=null;
+let lastTime=-1;
 
-let version=0;
+let endTime=0;
 
-let previewTimer=null;
+let lastAdvance=0;
 
-let generatedVolume=0.5;
+let ready=false;
 
-let generatedStep=0.1;
+function status(s){
 
-function context(){
-
-  if(!ctx){
-
-    const AC=window.AudioContext||
-
-      window.webkitAudioContext;
-
-    if(!AC)throw Error("Web Audio非対応");
-
-    ctx=new AC();
-
-  }
-
-  return ctx;
+ $("status").textContent=s;
 
 }
 
-function stopPreview(){
+function clearOutput(){
 
-  clearTimeout(previewTimer);
+ $("output").value="";
 
-  for(const n of nodes){
+ $("count").textContent="文字数：0";
 
-    try{n.stop()}catch(e){}
+ $("copy").disabled=true;
 
-  }
-
-  nodes=[];
+ $("save").disabled=true;
 
 }
 
-function reset(){
+function setupAudio(){
 
-  stopPreview();
+ if(!ctx){
 
-  buffer=null;
+  const AC=window.AudioContext||
 
-  events=[];
+   window.webkitAudioContext;
 
-  $("convert").disabled=true;
+  if(!AC)throw Error("Web Audio非対応");
 
-  $("copy").disabled=true;
+  ctx=new AC();
 
-  $("save").disabled=true;
+  source=ctx.createMediaElementSource(media);
 
-  $("preview").disabled=true;
+  analyser=ctx.createAnalyser();
 
-  $("output").value="";
+  analyser.fftSize=8192;
 
-  $("count").textContent="文字数：0";
+  analyser.smoothingTimeConstant=0.15;
 
-  $("progress").value=0;
+  silent=ctx.createGain();
+
+  silent.gain.value=0;
+
+  source.connect(analyser);
+
+  analyser.connect(ctx.destination);
+
+  analyser.connect(silent);
+
+  silent.connect(ctx.destination);
+
+ }
 
 }
 
-async function loadFile(f){
+function stopTimers(){
 
-  if(!f)return;
+ clearInterval(timer);
 
-  const current=++version;
+ clearInterval(watchdog);
 
-  reset();
+ timer=null;
 
-  selected=f;
+ watchdog=null;
 
-  $("info").textContent=
+}
 
-    "選択済み："+f.name+
+function setRunning(value){
 
-    "\n容量："+(f.size/1024/1024).toFixed(2)+" MB";
+ running=value;
 
-  $("reload").disabled=false;
+ $("file").disabled=value;
 
-  if(objectURL)URL.revokeObjectURL(objectURL);
+ $("analyze").disabled=value||!ready;
 
-  objectURL=URL.createObjectURL(f);
+ $("cancel").disabled=!value;
 
-  $("media").src=objectURL;
+ for(const id of [
 
-  $("media").style.display="block";
+  "step","poly","duration","start",
 
-  try{
+  "speed","volume","sound","threshold"
 
-    $("status").textContent="音声を読み込み中...";
+ ]){
 
-    const a=context();
+  $(id).disabled=value;
 
-    const bytes=await f.arrayBuffer();
+ }
 
-    if(current!==version)return;
+}
 
-    const decoded=await new Promise((resolve,reject)=>{
+function cancelAnalysis(){
 
-      a.decodeAudioData(bytes,resolve,reject);
+ running=false;
 
-    });
+ stopTimers();
 
-    if(current!==version)return;
+ media.pause();
 
-    buffer=decoded;
+ events=[];
 
-    $("info").textContent+=
+ setRunning(false);
 
-      "\n音声時間："+buffer.duration.toFixed(2)+"秒";
+ $("progress").value=0;
 
-    $("status").textContent="読み込み成功！変換できます。";
+ $("percent").textContent="0%";
 
-    $("convert").disabled=false;
+ clearOutput();
 
-  }catch(e){
-
-    if(current!==version)return;
-
-    $("status").textContent=
-
-      "音声の読み込みに失敗しました。\n"+
-
-      "ファイル形式："+(f.type||"不明")+"\n"+
-
-      "エラー："+(e.message||String(e))+"\n\n"+
-
-      "MP4やMOVでも、内部の音声形式によっては"+
-
-      "Safariで解析できない場合があります。"+
-
-      "\nMP3・WAV・M4Aの音声ファイルも試してください。";
-
-  }
+ status("解析を中止しました。");
 
 }
 
 $("file").addEventListener("change",()=>{
 
-  const f=$("file").files[0];
+ const f=$("file").files[0];
 
-  if(f)loadFile(f);
+ if(!f)return;
+
+ running=false;
+
+ stopTimers();
+
+ media.pause();
+
+ ready=false;
+
+ events=[];
+
+ clearOutput();
+
+ setRunning(false);
+
+ if(url)URL.revokeObjectURL(url);
+
+ $("info").textContent=
+
+  "選択済み："+f.name+
+
+  "\n容量："+(f.size/1048576).toFixed(2)+" MB";
+
+ $("progress").value=0;
+
+ $("percent").textContent="0%";
+
+ status("動画の情報を読み込み中...");
+
+ url=URL.createObjectURL(f);
+
+ media.src=url;
+
+ media.style.display="block";
+
+ media.load();
 
 });
 
-$("reload").onclick=()=>loadFile(selected);
+media.addEventListener("loadedmetadata",()=>{
 
-function fft(re,im){
+ if(!Number.isFinite(media.duration)||
 
-  const n=re.length;
+ media.duration<=0){
 
-  for(let i=1,j=0;i<n;i++){
+  status("動画の長さを取得できませんでした。");
 
-    let bit=n>>1;
+  return;
 
-    for(;j&bit;bit>>=1)j^=bit;
+ }
 
-    j^=bit;
+ ready=true;
 
-    if(i<j){
+ setRunning(false);
 
-      [re[i],re[j]]=[re[j],re[i]];
+ $("info").textContent+=
 
-      [im[i],im[j]]=[im[j],im[i]];
+  "\n長さ："+media.duration.toFixed(2)+"秒";
 
-    }
+ status("準備完了！解析開始ボタンを押してください。");
+
+});
+
+media.addEventListener("error",()=>{
+
+ if(running){
+
+  running=false;
+
+  stopTimers();
+
+ }
+
+ ready=false;
+
+ setRunning(false);
+
+ status(
+
+  "動画を読み込めませんでした。\n"+
+
+  "エラー番号："+(media.error?
+
+  media.error.code:"不明")+
+
+  "\n別の動画でも試してください。"
+
+ );
+
+});
+
+function getNotes(){
+
+ const bins=analyser.frequencyBinCount;
+
+ const spectrum=new Float32Array(bins);
+
+ analyser.getFloatFrequencyData(spectrum);
+
+ const sr=ctx.sampleRate;
+
+ const N=analyser.fftSize;
+
+ const peaks=[];
+
+ const low=Math.max(2,Math.floor(65*N/sr));
+
+ const high=Math.min(bins-2,Math.ceil(2000*N/sr));
+
+ for(let i=low;i<=high;i++){
+
+  const b=spectrum[i];
+
+  if(!Number.isFinite(b)||b<-85)continue;
+
+  if(b>spectrum[i-1]&&b>=spectrum[i+1]){
+
+   const a=spectrum[i-1];
+
+   const c=spectrum[i+1];
+
+   const d=a-2*b+c;
+
+   let delta=0;
+
+   if(Number.isFinite(d)&&d!==0){
+
+    delta=Math.max(-0.5,
+
+     Math.min(0.5,0.5*(a-c)/d));
+
+   }
+
+   const freq=(i+delta)*sr/N;
+
+   const midi=Math.round(
+
+    69+12*Math.log2(freq/440)
+
+   );
+
+   peaks.push({
+
+    midi,
+
+    amp:Math.pow(10,b/20)
+
+   });
 
   }
 
-  for(let len=2;len<=n;len*=2){
+ }
 
-    const angle=-2*Math.PI/len;
+ peaks.sort((a,b)=>b.amp-a.amp);
 
-    const wr0=Math.cos(angle);
+ if(!peaks.length)return [];
 
-    const wi0=Math.sin(angle);
+ const max=peaks[0].amp;
 
-    for(let i=0;i<n;i+=len){
+ const result=[];
 
-      let wr=1,wi=0;
+ const used=new Set();
 
-      for(let j=0;j<len/2;j++){
+ for(const p of peaks){
 
-        const u=i+j,v=u+len/2;
+  if(p.amp<max*config.threshold)break;
 
-        const tr=re[v]*wr-im[v]*wi;
+  if(used.has(p.midi))continue;
 
-        const ti=re[v]*wi+im[v]*wr;
+  let harmonic=false;
 
-        re[v]=re[u]-tr;
+  for(const q of result){
 
-        im[v]=im[u]-ti;
+   const diff=p.midi-q.midi;
 
-        re[u]+=tr;
+   if([12,19,24,28,31].includes(diff)
 
-        im[u]+=ti;
+    &&p.amp<q.amp*0.65){
 
-        const t=wr*wr0-wi*wi0;
+    harmonic=true;
 
-        wi=wr*wi0+wi*wr0;
+    break;
 
-        wr=t;
-
-      }
-
-    }
+   }
 
   }
+
+  if(harmonic)continue;
+
+  used.add(p.midi);
+
+  result.push({
+
+   midi:p.midi,
+
+   amp:p.amp/max
+
+  });
+
+  if(result.length>=config.poly)break;
+
+ }
+
+ return result;
 
 }
 
-function getNotes(mono,sr,time,poly,threshold){
+function analyzeFrame(){
 
-  const N=8192;
+ if(!running||media.seeking||media.paused)return;
 
-  const re=new Float64Array(N);
+ const t=media.currentTime;
 
-  const im=new Float64Array(N);
+ if(t>lastTime+0.001){
 
-  const center=Math.floor(time*sr);
+  lastAdvance=Date.now();
 
-  for(let i=0;i<N;i++){
+ }
 
-    const p=center+i-N/2;
+ if(t>=endTime){
 
-    const w=0.5-0.5*Math.cos(2*Math.PI*i/N);
+  finish();
 
-    re[i]=(mono[p]||0)*w;
+  return;
 
-  }
+ }
 
-  fft(re,im);
+ const elapsed=t-config.start;
 
-  const mag=new Float64Array(N/2);
+ const frame=Math.floor(
 
-  for(let i=1;i<N/2;i++){
+  elapsed*1000/config.step
 
-    mag[i]=Math.hypot(re[i],im[i]);
+ );
 
-  }
+ const pct=Math.min(100,Math.max(0,
 
-  const peaks=[];
+  elapsed/(endTime-config.start)*100
 
-  const lo=Math.max(2,Math.floor(65*N/sr));
+ ));
 
-  const hi=Math.min(N/2-2,Math.ceil(2000*N/sr));
+ $("progress").value=pct;
 
-  for(let i=lo;i<=hi;i++){
+ $("percent").textContent=pct.toFixed(1)+"%";
 
-    if(mag[i]>mag[i-1]&&mag[i]>=mag[i+1]){
+ status(
 
-      const a=Math.log(mag[i-1]+1e-12);
+  "解析中... "+elapsed.toFixed(1)+
 
-      const b=Math.log(mag[i]+1e-12);
+  " / "+(endTime-config.start).toFixed(1)+
 
-      const c=Math.log(mag[i+1]+1e-12);
+  "秒\n検出フレーム："+events.length
 
-      const d=a-2*b+c;
+ );
 
-      const delta=d?
+ if(frame<=lastTimeFrame)return;
 
-        Math.max(-0.5,Math.min(0.5,0.5*(a-c)/d)):0;
+ lastTimeFrame=frame;
 
-      const freq=(i+delta)*sr/N;
+ lastTime=t;
 
-      const midi=Math.round(69+12*Math.log2(freq/440));
+ const notes=getNotes();
 
-      peaks.push({midi,amp:mag[i]});
+ if(notes.length){
 
-    }
+  events.push([
 
-  }
+   Math.round(frame*config.step/config.speed),
 
-  peaks.sort((a,b)=>b.amp-a.amp);
+   notes.map(n=>[
 
-  if(!peaks.length||peaks[0].amp<0.01)return [];
+    n.midi,Math.round(n.amp*100)
 
-  const max=peaks[0].amp;
+   ])
 
-  const result=[];
+  ]);
 
-  const used=new Set();
-
-  for(const p of peaks){
-
-    if(p.amp<max*threshold)break;
-
-    if(used.has(p.midi))continue;
-
-    let harmonic=false;
-
-    for(const q of result){
-
-      const diff=p.midi-q.midi;
-
-      if([12,19,24,28,31].includes(diff)
-
-        &&p.amp<q.amp*0.65){
-
-        harmonic=true;
-
-        break;
-
-      }
-
-    }
-
-    if(harmonic)continue;
-
-    used.add(p.midi);
-
-    result.push({
-
-      midi:p.midi,
-
-      amp:p.amp/max
-
-    });
-
-    if(result.length>=poly)break;
-
-  }
-
-  return result;
+ }
 
 }
 
-$("convert").onclick=async()=>{
+let lastTimeFrame=-1;
 
-  if(!buffer)return;
+function finish(){
 
-  stopPreview();
+ if(!running)return;
 
-  $("convert").disabled=true;
+ running=false;
 
-  $("file").disabled=true;
+ stopTimers();
 
-  $("reload").disabled=true;
+ media.pause();
 
-  $("copy").disabled=true;
+ setRunning(false);
 
-  $("save").disabled=true;
+ $("progress").value=100;
 
-  $("preview").disabled=true;
+ $("percent").textContent="100%";
 
-  try{
+ if(!events.length){
 
-    const step=Number($("step").value);
+  status(
 
-    const poly=Number($("poly").value);
+   "音程を検出できませんでした。\n"+
 
-    const start=Math.max(0,Number($("start").value)||0);
+   "動画に音声があるか確認してください。"
 
-    const requested=Math.max(0,Number($("duration").value)||0);
+  );
 
-    const duration=Math.min(
+  return;
 
-      requested>0?requested:buffer.duration,
+ }
 
-      buffer.duration-start
+ const length=Math.round(
 
-    );
+  (endTime-config.start)*1000/config.speed
 
-    if(duration<=0)throw Error("開始位置が範囲外です。");
+ );
 
-    const speed=Math.max(.25,
+ const code=`/*
 
-      Math.min(3,Number($("speed").value)||1));
-
-    const volume=Math.max(.01,
-
-      Math.min(1,Number($("volume").value)||.5));
-
-    const threshold=Number($("threshold").value);
-
-    const sound=$("sound").value.trim()||"beep";
-
-    const sr=buffer.sampleRate;
-
-    const begin=Math.floor(start*sr);
-
-    const end=Math.min(buffer.length,
-
-      Math.ceil((start+duration)*sr));
-
-    const mono=new Float32Array(end-begin);
-
-    for(let ch=0;ch<buffer.numberOfChannels;ch++){
-
-      const data=buffer.getChannelData(ch);
-
-      for(let i=0;i<mono.length;i++){
-
-        mono[i]+=data[begin+i]/buffer.numberOfChannels;
-
-      }
-
-    }
-
-    events=[];
-
-    const frames=Math.ceil(duration/step);
-
-    for(let i=0;i<frames;i++){
-
-      const notes=getNotes(
-
-        mono,sr,i*step+step/2,poly,threshold
-
-      );
-
-      if(notes.length){
-
-        events.push([
-
-          Math.round(i*step*1000/speed),
-
-          notes.map(n=>[
-
-            n.midi,Math.round(n.amp*100)
-
-          ])
-
-        ]);
-
-      }
-
-      if(i%10===0){
-
-        const pct=Math.round(i/frames*100);
-
-        $("progress").value=pct;
-
-        $("status").textContent="解析中... "+pct+"%";
-
-        await new Promise(r=>setTimeout(r,0));
-
-      }
-
-    }
-
-    generatedVolume=volume;
-
-    generatedStep=step/speed;
-
-    const total=Math.round(duration*1000/speed);
-
-    const code=`/*
-
- BLOXD MUSIC STUDIO V2
+ BLOXD MUSIC STUDIO V3
 
 */
 
 const MUSIC_DATA = ${JSON.stringify(events)};
 
-const MUSIC_SOUND = ${JSON.stringify(sound)};
+const MUSIC_SOUND = ${JSON.stringify(config.sound)};
 
-const MUSIC_VOLUME = ${volume};
+const MUSIC_VOLUME = ${config.volume};
 
-const MUSIC_LENGTH = ${total};
+const MUSIC_LENGTH = ${length};
 
 let musicPlaying = false;
 
@@ -756,73 +772,71 @@ let musicIndex = 0;
 
 function musicPlay(){
 
-  musicIndex = 0;
+ musicIndex = 0;
 
-  musicStart = Date.now();
+ musicStart = Date.now();
 
-  musicPlaying = true;
+ musicPlaying = true;
 
 }
 
 function musicStop(){
 
-  musicPlaying = false;
+ musicPlaying = false;
 
-  musicIndex = 0;
-
-}
-
-function musicUpdate(){
-
-  if(!musicPlaying) return;
-
-  const elapsed = Date.now() - musicStart;
-
-  let count = 0;
-
-  while(
-
-    musicIndex < MUSIC_DATA.length &&
-
-    MUSIC_DATA[musicIndex][0] <= elapsed &&
-
-    count < 8
-
-  ){
-
-    const frame = MUSIC_DATA[musicIndex++];
-
-    count++;
-
-    if(elapsed - frame[0] > 300) continue;
-
-    for(const note of frame[1]){
-
-      const rate = Math.max(0.5,
-
-        Math.min(4,Math.pow(2,(note[0]-69)/12)));
-
-      const vol = Math.min(1,
-
-        MUSIC_VOLUME*note[1]/100);
-
-      api.broadcastSound(MUSIC_SOUND,vol,rate);
-
-    }
-
-  }
-
-  if(elapsed >= MUSIC_LENGTH){
-
-    musicPlaying = false;
-
-  }
+ musicIndex = 0;
 
 }
 
 function tick(){
 
-  musicUpdate();
+ if(!musicPlaying)return;
+
+ const elapsed = Date.now()-musicStart;
+
+ let count = 0;
+
+ while(
+
+  musicIndex<MUSIC_DATA.length &&
+
+  MUSIC_DATA[musicIndex][0]<=elapsed &&
+
+  count<8
+
+ ){
+
+  const frame=MUSIC_DATA[musicIndex++];
+
+  count++;
+
+  if(elapsed-frame[0]>300)continue;
+
+  for(const note of frame[1]){
+
+   const rate=Math.max(0.5,
+
+    Math.min(4,Math.pow(2,(note[0]-69)/12))
+
+   );
+
+   const vol=Math.min(1,
+
+    MUSIC_VOLUME*note[1]/100
+
+   );
+
+   api.broadcastSound(MUSIC_SOUND,vol,rate);
+
+  }
+
+ }
+
+ if(elapsed>=MUSIC_LENGTH){
+
+  musicPlaying=false;
+
+ }
 
 }
 
@@ -830,157 +844,243 @@ musicPlay();
 
 `;
 
-    $("output").value=code;
+ $("output").value=code;
 
-    $("count").textContent=
+ $("count").textContent=
 
-      "文字数："+code.length.toLocaleString()+
+  "文字数："+code.length.toLocaleString()+
 
-      "\n音符フレーム："+events.length;
+  "\nフレーム数："+events.length;
 
-    $("progress").value=100;
+ $("copy").disabled=false;
 
-    $("status").textContent=
+ $("save").disabled=false;
 
-      "変換完了！\n再生時間："+(total/1000).toFixed(2)+"秒";
+ status(
 
-    $("copy").disabled=false;
+  "変換完了！\n再生時間："+(length/1000).toFixed(2)+
 
-    $("save").disabled=false;
+  "秒\nコードをコピーできます。"
 
-    $("preview").disabled=false;
+ );
 
-  }catch(e){
+}
 
-    $("status").textContent="エラー："+e.message;
+$("analyze").onclick=async()=>{
 
-  }finally{
+ if(!ready||running)return;
 
-    $("convert").disabled=!buffer;
+ clearOutput();
 
-    $("file").disabled=false;
+ events=[];
 
-    $("reload").disabled=false;
+ lastTime=-1;
 
-  }
+ lastTimeFrame=-1;
+
+ const start=Math.max(0,Number($("start").value)||0);
+
+ const duration=Math.max(0,Number($("duration").value)||0);
+
+ if(start>=media.duration){
+
+  status("開始位置が動画の長さを超えています。");
+
+  return;
+
+ }
+
+ config={
+
+  start,
+
+  step:Number($("step").value),
+
+  poly:Number($("poly").value),
+
+  speed:Math.max(.25,Math.min(3,
+
+   Number($("speed").value)||1)),
+
+  volume:Math.max(.01,Math.min(1,
+
+   Number($("volume").value)||.5)),
+
+  threshold:Number($("threshold").value),
+
+  sound:$("sound").value.trim()||"beep"
+
+ };
+
+ endTime=duration>0?
+
+  Math.min(media.duration,start+duration):
+
+  media.duration;
+
+ try{
+
+  setupAudio();
+
+  await ctx.resume();
+
+  media.pause();
+
+  media.currentTime=start;
+
+  media.playbackRate=1;
+
+  media.muted=false;
+
+  media.volume=1;
+
+  running=true;
+
+  setRunning(true);
+
+  lastAdvance=Date.now();
+
+  $("progress").value=0;
+
+  $("percent").textContent="0%";
+
+  status("動画を再生しています...");
+
+  await media.play();
+
+  if(!running)return;
+
+  timer=setInterval(()=>{
+
+   try{
+
+    analyzeFrame();
+
+   }catch(e){
+
+    cancelAnalysis();
+
+    status("解析エラー："+e.message);
+
+   }
+
+  },config.step);
+
+  watchdog=setInterval(()=>{
+
+   if(!running)return;
+
+   if(media.ended){
+
+    finish();
+
+    return;
+
+   }
+
+   if(Date.now()-lastAdvance>15000){
+
+    cancelAnalysis();
+
+    status(
+
+     "再生が15秒以上停止したため中断しました。\n"+
+
+     "動画を確認して、もう一度試してください。"
+
+    );
+
+   }
+
+  },1000);
+
+ }catch(e){
+
+  running=false;
+
+  stopTimers();
+
+  media.pause();
+
+  setRunning(false);
+
+  status(
+
+   "再生・解析に失敗しました。\n"+
+
+   (e.message||String(e))+
+
+   "\nSafariで動画を直接再生できるか確認してください。"
+
+  );
+
+ }
 
 };
 
+media.addEventListener("ended",()=>{
+
+ if(running)finish();
+
+});
+
+$("cancel").onclick=cancelAnalysis;
+
 $("copy").onclick=async()=>{
 
-  try{
+ const code=$("output").value;
 
-    await navigator.clipboard.writeText($("output").value);
+ try{
 
-    $("status").textContent="コピーしました！";
+  await navigator.clipboard.writeText(code);
 
-  }catch(e){
+  status("コードをコピーしました！");
 
-    $("output").focus();
+ }catch(e){
 
-    $("output").select();
+  $("output").focus();
 
-    const ok=document.execCommand("copy");
+  $("output").select();
 
-    $("status").textContent=ok?
+  let ok=false;
 
-      "コピーしました！":"選択したコードを手動でコピーしてください。";
+  try{ok=document.execCommand("copy")}catch(err){}
 
-  }
+  status(ok?"コピーしました！":
+
+   "コード欄を長押ししてコピーしてください。");
+
+ }
 
 };
 
 $("save").onclick=()=>{
 
-  const blob=new Blob(
+ const blob=new Blob(
 
-    [$("output").value],{type:"text/javascript"}
+  [$("output").value],
 
-  );
+  {type:"text/javascript"}
 
-  const url=URL.createObjectURL(blob);
+ );
 
-  const a=document.createElement("a");
+ const link=document.createElement("a");
 
-  a.href=url;
+ const fileURL=URL.createObjectURL(blob);
 
-  a.download="bloxd_music.js";
+ link.href=fileURL;
 
-  document.body.appendChild(a);
+ link.download="bloxd_music_v3.js";
 
-  a.click();
+ document.body.appendChild(link);
 
-  a.remove();
+ link.click();
 
-  setTimeout(()=>URL.revokeObjectURL(url),3000);
+ link.remove();
 
-};
-
-$("preview").onclick=async()=>{
-
-  stopPreview();
-
-  const a=context();
-
-  await a.resume();
-
-  const base=a.currentTime+.1;
-
-  for(const frame of events){
-
-    for(const note of frame[1]){
-
-      const osc=a.createOscillator();
-
-      const gain=a.createGain();
-
-      const t=base+frame[0]/1000;
-
-      const dur=Math.max(.03,generatedStep);
-
-      osc.type="sine";
-
-      osc.frequency.value=
-
-        440*Math.pow(2,(note[0]-69)/12);
-
-      gain.gain.setValueAtTime(0,t);
-
-      gain.gain.linearRampToValueAtTime(
-
-        generatedVolume*note[1]/100/frame[1].length,
-
-        t+.01
-
-      );
-
-      gain.gain.exponentialRampToValueAtTime(
-
-        .0001,t+dur+.03
-
-      );
-
-      osc.connect(gain);
-
-      gain.connect(a.destination);
-
-      osc.start(t);
-
-      osc.stop(t+dur+.04);
-
-      nodes.push(osc);
-
-    }
-
-  }
-
-  const last=events.length?events[events.length-1][0]:0;
-
-  previewTimer=setTimeout(stopPreview,last+1500);
+ setTimeout(()=>URL.revokeObjectURL(fileURL),5000);
 
 };
-
-$("stop").onclick=stopPreview;
 
 </script>
 
